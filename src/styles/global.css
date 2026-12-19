@@ -58,6 +58,7 @@ body {
 
 main {
   flex: 1 0 auto;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -123,17 +124,21 @@ a:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-@media (min-width: 850px) {
+@media (min-width: 641px) {
   .embedded-doc-wrapper.is-preview-open {
-    width: min(1600px, calc(100vw - 3rem));
+    width: calc(100vw - 3rem);
+    max-width: none;
     position: relative;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 2;
   }
 
   .embedded-doc-wrapper.is-preview-open .embedded-doc-frame-container {
-    height: 760px;
-    max-height: 85vh;
+    height: 85vh;
+    height: 85dvh;
+    max-height: 90vh;
+    min-height: 600px;
   }
 }
 
@@ -377,6 +382,22 @@ html.dark .embedded-doc-frame-container {
     height: 400px;
     min-height: 350px;
   }
+
+  .embedded-doc-wrapper.is-preview-open {
+    width: calc(100vw - 1.5rem);
+    max-width: none;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .embedded-doc-wrapper.is-preview-open .embedded-doc-frame-container {
+    height: 75vh;
+    height: 75dvh;
+    max-height: 85vh;
+    min-height: 450px;
+  }
 }
 
 /* Content Modal Styles */
@@ -417,7 +438,7 @@ html.dark .embedded-doc-frame-container {
   flex-direction: column;
   overflow: hidden;
   transform: translateY(20px) scale(0.95);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease, max-width 0.25s ease, height 0.25s ease, max-height 0.25s ease;
 }
 
 .content-modal.is-open .content-modal-window {
@@ -485,6 +506,41 @@ html.dark .embedded-doc-frame-container {
 .content-modal-body .page-content {
   padding: 0;
   margin: 0;
+}
+
+.content-modal-window:has(.embedded-doc-wrapper.is-preview-open) {
+  width: calc(100vw - 2rem);
+  max-width: calc(100vw - 2rem);
+  height: calc(100vh - 2rem);
+  height: calc(100dvh - 2rem);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+.content-modal-window:has(.embedded-doc-wrapper.is-preview-open) .content-modal-body {
+  flex: 1;
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.content-modal-window:has(.embedded-doc-wrapper.is-preview-open) .content-modal-body .page-content {
+  max-width: none;
+  width: 100%;
+}
+
+.content-modal-window:has(.embedded-doc-wrapper.is-preview-open) .embedded-doc-wrapper.is-preview-open {
+  width: 100%;
+  max-width: none;
+  position: relative;
+  left: auto;
+  transform: none;
+  margin: 1rem 0 0;
+}
+
+.content-modal-window:has(.embedded-doc-wrapper.is-preview-open) .embedded-doc-wrapper.is-preview-open .embedded-doc-frame-container {
+  height: calc(100vh - 13rem);
+  height: calc(100dvh - 13rem);
+  max-height: none;
+  min-height: 550px;
 }
 
 /* Modal reszponzivitás */

@@ -190,17 +190,21 @@ const sortedDocs = allDocs.sort((a, b) => {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 641px) {
     .doc-card.is-preview-open {
-      width: min(1600px, calc(100vw - 3rem));
+      width: calc(100vw - 3rem);
+      max-width: none;
+      padding: 1.25rem;
       position: relative;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 2;
     }
 
     .doc-card.is-preview-open .doc-preview-container {
-      height: 760px;
-      max-height: 85vh;
+      height: 85vh;
+      height: 85dvh;
+      min-height: 600px;
     }
   }
 
@@ -407,6 +411,22 @@ const sortedDocs = allDocs.sort((a, b) => {
 
     .doc-preview-container {
       height: 450px;
+    }
+
+    .doc-card.is-preview-open {
+      width: calc(100vw - 1.5rem);
+      max-width: none;
+      padding: 1rem;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .doc-card.is-preview-open .doc-preview-container {
+      height: 75vh;
+      height: 75dvh;
+      min-height: 450px;
     }
   }
 </style>
