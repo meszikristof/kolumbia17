@@ -6,4 +6,4 @@ featuredImage: ''
 tags: []
 ---
 
-[document-embed src="/src/assets/images/uploads/Rendk%C3%ADv%C3%BCli%20K%C3%BCld%C3%B6ttgy%C5%B1l%C3%A9s%202027%2001%2019.pdf" title=""]
+[document-embed src="/documents/Rendk%C3%ADv%C3%BCli%20K%C3%BCld%C3%B6ttgy%C5%B1l%C3%A9s%202027%2001%2019.pdf" title=""]

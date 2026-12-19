@@ -7,7 +7,17 @@ import { visit, SKIP } from 'unist-util-visit';
 
 const SITE_URL = 'https://kolumbia17.hu';
 
-const DOCUMENT_EXTENSIONS = ['.xlsx', '.xls', '.ods', '.csv', '.docx', '.doc', '.odt', '.pdf', '.pptx', '.ppt', '.odp'];
+export const DOCUMENT_EXTENSIONS = ['.xlsx', '.xls', '.ods', '.csv', '.docx', '.doc', '.odt', '.pdf', '.pptx', '.ppt', '.odp'];
+
+const UPLOADS_PREFIX_RE = /^(?:\/src\/assets\/images\/uploads\/|src\/assets\/images\/uploads\/|(?:\.\.\/)+assets\/images\/uploads\/)/i;
+
+function normalizeDocumentSrc(src) {
+  if (!src || src.startsWith('http://') || src.startsWith('https://')) return src;
+  if (UPLOADS_PREFIX_RE.test(src)) {
+    return src.replace(UPLOADS_PREFIX_RE, '/documents/');
+  }
+  return src;
+}
 
 function isDocumentFile(src) {
   if (!src) return false;
@@ -35,7 +45,8 @@ function getDocLabel(docType) {
   return labels[docType] || 'Dokumentum';
 }
 
-function buildEmbedHtml(src, title, siteUrl) {
+function buildEmbedHtml(rawSrc, title, siteUrl) {
+  const src = normalizeDocumentSrc(rawSrc);
   const docType = getDocType(src);
   const label = getDocLabel(docType);
   const absoluteSrc = src.startsWith('http') ? src : `${siteUrl}${src}`;
