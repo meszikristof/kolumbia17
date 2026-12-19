@@ -1,5 +1,5 @@
 ---
-title: Elnökségi ülés jegyzőkönyv 26.11.19.
+title: Elnökségi ülés jegyzőkönyv
 date: 2026-12-19T16:58:00
 summary: ''
 featuredImage: ''
