@@ -1,7 +1,9 @@
 ---
-title: Rendkívüli Küldöttgyűlés 2027.01.19.
+title: Rendkívüli Küldöttgyűlés Meghívó - 2027.01.19.
 date: 2026-12-19T18:07:00
-summary: ''
+summary: |-
+  A Küldöttgyűlés helye: Üllő, Gyömrői u. 24.
+  (Művelődési ház), Ideje: 2027. január 19. (kedd) 17,3o óra
 featuredImage: ''
 tags: []
 ---
