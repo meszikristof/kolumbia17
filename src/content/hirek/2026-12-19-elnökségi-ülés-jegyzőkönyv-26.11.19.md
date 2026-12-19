@@ -6,4 +6,4 @@ featuredImage: ''
 tags: []
 ---
 
-[document-embed src="/src/assets/images/uploads/Eln%C3%B6ks%C3%A9gi%20hat%C3%A1rozat%20261119.pdf" title=""]
+[document-embed src="/documents/Eln%C3%B6ks%C3%A9gi%20hat%C3%A1rozat%20261119.pdf" title=""]

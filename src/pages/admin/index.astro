@@ -13,6 +13,9 @@ const configUrl = `${base}/admin/config.yml`;
     <link href={configUrl} type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
+    <script is:inline>
+      window.CMS_MANUAL_INIT = true;
+    </script>
     <script is:inline src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script is:inline>
       const registerDocComponent = () => {
@@ -26,6 +29,8 @@ const configUrl = `${base}/admin/config.yml`;
                 label: 'Dokumentum fájl (Excel, Word, PDF)',
                 widget: 'file',
                 required: true,
+                media_folder: '/public/documents',
+                public_folder: '/documents',
               },
               {
                 name: 'title',
@@ -56,16 +61,13 @@ const configUrl = `${base}/admin/config.yml`;
               </div>`;
             }
           });
+          window.CMS.init();
         } else {
           setTimeout(registerDocComponent, 150);
         }
       };
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', registerDocComponent);
-      } else {
-        registerDocComponent();
-      }
+      registerDocComponent();
     </script>
   </body>
 </html>
